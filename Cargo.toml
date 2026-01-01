@@ -1,0 +1,13 @@
+[package]
+name = "binary_greedy_mesher_demo_rs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+bevy = { version = "0.17", default-features = true }
+bevy_asset = "0.17"
+bevy_mesh = "0.17"
+bytemuck = { version = "1", features = ["derive"] }
+crossbeam-channel = "0.5"
+rayon = "1"
