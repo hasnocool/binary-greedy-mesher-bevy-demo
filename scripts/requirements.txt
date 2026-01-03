@@ -1,0 +1,5 @@
+# Requirements for URL to Markdown conversion scripts
+markitdown>=0.0.1
+
+# Optional: For AI-enhanced conversion with Google AI Studio
+google-generativeai>=0.8.0

@@ -5,9 +5,30 @@ edition = "2024"
 
 [dependencies]
 anyhow = "1"
-bevy = { version = "0.17", default-features = true }
-bevy_asset = "0.17"
-bevy_mesh = "0.17"
+bevy = { version = "0.17.3", default-features = true, features = ["bevy_solari"] }
+bevy_asset = "0.17.3"
+bevy_mesh = "0.17.3"
+bevy_camera = "0.17.3"
+bevy_egui = { version = "0.38.1", default-features = false, features = ["render", "default_fonts"] }
+bevy_atmosphere = { path = "bevy_atmosphere", default-features = false, features = ["basic", "all_models"] }
+bevy_dev_console = { git = "https://github.com/doonv/bevy_dev_console.git", optional = true }
 bytemuck = { version = "1", features = ["derive"] }
 crossbeam-channel = "0.5"
 rayon = "1"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+bevy_sun_move = "0.2"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "winapi"] }
+
+[features]
+default = []
+dev_console = ["dep:bevy_dev_console"]
+
+# Windows (MSVC) can hit PDB size/limit issues (e.g. LNK1318) when building Bevy in debug.
+# Keep line-level debug info for this crate, but strip debug info for dependencies to
+# dramatically shrink the generated PDB and improve link reliability.
+[profile.dev]
+debug = 1
+
+[profile.dev.package."*"]
+debug = 0

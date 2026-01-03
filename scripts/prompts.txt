@@ -1,0 +1,1 @@
+can we search lib.rs and find the best shadow crate we could add to this giving the blocks proper lighting and shadow, using the most popular crate best suited for our use case
